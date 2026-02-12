@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Default默认值</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="/static/logo.png" alt="Logo" onerror="this.style.display='none'">
+            </div>
+            
+            <nav class="tags-nav">
+                <h2>标签</h2>
+                <div id="tags-container"></div>
+            </nav>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <div id="article-container">
+                <div class="welcome">
+                    <h1>欢迎来到我的博客</h1>
+                    <p>请从左侧选择文章阅读</p>
+                </div>
+            </div>
+            
+            <!-- 文章目录侧边栏 -->
+            <aside class="toc-sidebar" id="toc-sidebar">
+                <button class="toc-toggle" id="toc-toggle" title="收起/展开目录">
+                    <span class="toggle-icon">◀</span>
+                </button>
+                <div class="toc-header">
+                    <h3>目录</h3>
+                </div>
+                <nav class="toc-content" id="toc-content">
+                    <p class="toc-empty">暂无目录</p>
+                </nav>
+            </aside>
+        </main>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
