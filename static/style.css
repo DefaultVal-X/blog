@@ -81,22 +81,22 @@ body {
     transform: translateX(2px);
 }
 
-.tag-title::before {
-    content: '▶';
-    margin-right: 8px;
-    font-size: 12px;
+.tag-title .tag-title-chevron {
+    margin-right: 6px;
+    display: inline-flex;
+    align-items: center;
     transition: transform 0.3s ease;
-    display: inline-block;
     color: #666;
 }
 
-.tag-title.expanded::before {
+.tag-title.expanded .tag-title-chevron {
     transform: rotate(90deg);
 }
 
 .tag-title .folder-icon {
     margin-right: 8px;
     font-size: 16px;
+    transform: translateY(-2px);
 }
 
 /* 文件夹内容容器 */
