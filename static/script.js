@@ -42,8 +42,11 @@ function loadArticleFromUrl() {
     }
 }
 
-// 打开文件夹图标的 SVG（供 URL 进入时展开标签使用）
-const FOLDER_SVG_OPEN = '<svg aria-hidden="true" focusable="false" class="octicon octicon-file-directory-open-fill" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#7eb8da" stroke-width="2.0" display="inline-block" overflow="visible" style="vertical-align: text-bottom;"><path d="M.513 1.513A1.75 1.75 0 0 1 1.75 1h3.5c.55 0 1.07.26 1.4.7l.9 1.2a.25.25 0 0 0 .2.1H13a1 1 0 0 1 1 1v.5H2.75a.75.75 0 0 0 0 1.5h11.978a1 1 0 0 1 .994 1.117L15 13.25A1.75 1.75 0 0 1 13.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75c0-.464.184-.91.513-1.237Z"></path></svg>';
+// Lucide 风格图标（与参考样式一致）
+const CHEVRON_RIGHT_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tag-chevron" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>';
+const FOLDER_SVG_CLOSED = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tag-folder-icon" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>';
+const FOLDER_SVG_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tag-folder-icon" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>';
+const FILE_TEXT_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tag-file-icon" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>';
 
 // 高亮指定路径的文章项，并展开其所在标签
 function highlightArticleByPath(path) {
@@ -66,8 +69,20 @@ function highlightArticleByPath(path) {
     }
 }
 
+// 初始化侧边栏收起/展开
+function initSidebarCollapse() {
+    const sidebar = document.getElementById('sidebar');
+    const btn = document.getElementById('sidebar-collapse-btn');
+    if (!sidebar || !btn) return;
+    btn.addEventListener('click', function() {
+        const isCollapsed = sidebar.classList.toggle('collapsed');
+        btn.setAttribute('aria-label', isCollapsed ? '展开侧边栏' : '收起侧边栏');
+    });
+}
+
 // 页面加载完成后初始化
 document.addEventListener('DOMContentLoaded', function() {
+    initSidebarCollapse();
     initTocToggle();
     initScrollSpy();
     loadBlogStructure();
@@ -91,60 +106,58 @@ async function loadBlogStructure() {
     }
 }
 
+// 根据层级计算缩进（与参考样式一致：10px, 22px, 34px...）
+function getTagPaddingLeft(level) {
+    return 10 + level * 12;
+}
+
 // 渲染标签树
 function renderTags(structure, container, level = 0) {
-    // 渲染子标签
+    // 渲染子标签（文件夹）
     if (structure.tags && structure.tags.length > 0) {
         structure.tags.forEach(tag => {
             const tagGroup = document.createElement('div');
             tagGroup.className = 'tag-group';
             
-            const tagTitle = document.createElement('div');
+            const tagTitle = document.createElement('button');
+            tagTitle.type = 'button';
             tagTitle.className = 'tag-title';
+            tagTitle.setAttribute('data-level', level);
+            tagTitle.style.paddingLeft = getTagPaddingLeft(level) + 'px';
             
-            // 添加展开/收起箭头图标
             const chevronIcon = document.createElement('span');
             chevronIcon.className = 'tag-title-chevron';
-            chevronIcon.innerHTML = '<svg aria-hidden="true" focusable="false" class="octicon octicon-chevron-right" viewBox="0 0 12 12" width="12" height="12" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align: text-bottom;"><path d="M4.7 10c-.2 0-.4-.1-.5-.2-.3-.3-.3-.8 0-1.1L6.9 6 4.2 3.3c-.3-.3-.3-.8 0-1.1.3-.3.8-.3 1.1 0l3.3 3.2c.3.3.3.8 0 1.1L5.3 9.7c-.2.2-.4.3-.6.3Z"></path></svg>';
+            chevronIcon.innerHTML = CHEVRON_RIGHT_SVG;
             
-            // 关闭/打开文件夹 SVG
-            const folderSvgClosed = '<svg aria-hidden="true" focusable="false" class="octicon octicon-file-directory-fill" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#666" stroke-width="2.0" display="inline-block" overflow="visible" style="vertical-align: text-bottom;"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"></path></svg>';
-            const folderSvgOpen = '<svg aria-hidden="true" focusable="false" class="octicon octicon-file-directory-open-fill" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#7eb8da" stroke-width="2.0" display="inline-block" overflow="visible" style="vertical-align: text-bottom;"><path d="M.513 1.513A1.75 1.75 0 0 1 1.75 1h3.5c.55 0 1.07.26 1.4.7l.9 1.2a.25.25 0 0 0 .2.1H13a1 1 0 0 1 1 1v.5H2.75a.75.75 0 0 0 0 1.5h11.978a1 1 0 0 1 .994 1.117L15 13.25A1.75 1.75 0 0 1 13.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75c0-.464.184-.91.513-1.237Z"></path></svg>';
             const folderIcon = document.createElement('span');
             folderIcon.className = 'folder-icon';
-            folderIcon.innerHTML = folderSvgClosed;
+            folderIcon.innerHTML = FOLDER_SVG_CLOSED;
             
             const tagName = document.createElement('span');
+            tagName.className = 'tag-name truncate';
             tagName.textContent = tag.name;
             
             tagTitle.appendChild(chevronIcon);
             tagTitle.appendChild(folderIcon);
             tagTitle.appendChild(tagName);
             
-            // 创建内容容器（用于存放子标签和文章）
             const tagContent = document.createElement('div');
             tagContent.className = 'tag-content';
             
-            // 添加点击事件：展开/收起
             tagTitle.addEventListener('click', function(e) {
-                e.stopPropagation(); // 防止事件冒泡
-                
+                e.stopPropagation();
                 const isExpanded = tagTitle.classList.contains('expanded');
-                
                 if (isExpanded) {
-                    // 收起
                     tagTitle.classList.remove('expanded');
                     tagContent.classList.remove('show');
-                    folderIcon.innerHTML = folderSvgClosed;
+                    folderIcon.innerHTML = FOLDER_SVG_CLOSED;
                 } else {
-                    // 展开
                     tagTitle.classList.add('expanded');
                     tagContent.classList.add('show');
-                    folderIcon.innerHTML = folderSvgOpen;
+                    folderIcon.innerHTML = FOLDER_SVG_OPEN;
                 }
             });
             
-            // 递归渲染子标签
             if (tag.children) {
                 renderTags(tag.children, tagContent, level + 1);
             }
@@ -160,17 +173,30 @@ function renderTags(structure, container, level = 0) {
         const articleList = document.createElement('div');
         articleList.className = 'article-list';
         
+        const articleLevel = level;
+        const articlePaddingLeft = getTagPaddingLeft(articleLevel + 1);
+        
         structure.articles.forEach(article => {
-            const articleItem = document.createElement('div');
+            const articleItem = document.createElement('button');
+            articleItem.type = 'button';
             articleItem.className = 'article-item';
-            articleItem.textContent = article.name;
             articleItem.dataset.path = article.path;
+            articleItem.style.paddingLeft = articlePaddingLeft + 'px';
+            
+            const fileIcon = document.createElement('span');
+            fileIcon.className = 'article-file-icon';
+            fileIcon.innerHTML = FILE_TEXT_SVG;
+            
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'truncate';
+            nameSpan.textContent = article.name;
+            
+            articleItem.appendChild(fileIcon);
+            articleItem.appendChild(nameSpan);
             
             articleItem.addEventListener('click', function(e) {
-                e.stopPropagation(); // 防止事件冒泡
+                e.stopPropagation();
                 loadArticle(article.path, article.name);
-                
-                // 高亮当前文章
                 document.querySelectorAll('.article-item').forEach(item => {
                     item.classList.remove('active');
                 });
@@ -262,8 +288,9 @@ function initTocToggle() {
     
     if (toggleBtn) {
         toggleBtn.addEventListener('click', function() {
-            tocSidebar.classList.toggle('collapsed');
-            articleContainer.classList.toggle('toc-collapsed');
+            const isCollapsed = tocSidebar.classList.toggle('collapsed');
+            articleContainer.classList.toggle('toc-collapsed', isCollapsed);
+            toggleBtn.setAttribute('aria-label', isCollapsed ? '展开目录' : '收起目录');
         });
     }
 }
