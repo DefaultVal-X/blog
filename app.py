@@ -1,7 +1,9 @@
 from flask import Flask, render_template, jsonify, send_from_directory
 import os
+import re
 import markdown
 from pathlib import Path
+from urllib.parse import quote
 import json
 
 app = Flask(__name__)
@@ -26,7 +28,10 @@ def get_directory_structure(path):
             # 忽略隐藏文件
             if item.startswith('.'):
                 continue
-            
+            # 忽略 asset 目录，不在前端侧栏显示
+            if os.path.isdir(item_path) and item.lower() == 'asset':
+                continue
+
             if os.path.isdir(item_path):
                 # 目录作为标签
                 tag_info = {
@@ -55,6 +60,11 @@ def index():
     """主页"""
     return render_template('index.html')
 
+@app.route('/article/<path:article_path>')
+def article_page(article_path):
+    """文章页（前端路由，仍返回首页由 JS 根据 URL 加载对应文章）"""
+    return render_template('index.html')
+
 @app.route('/api/structure')
 def get_structure():
     """获取整个目录结构"""
@@ -63,6 +73,28 @@ def get_structure():
     
     structure = get_directory_structure(BLOG_CONTENT_DIR)
     return jsonify(structure)
+
+def rewrite_article_image_src(html_content, article_path):
+    """将文章 HTML 中的相对图片路径改写为 /api/asset/ 绝对路径"""
+    article_dir = os.path.dirname(article_path)
+    if article_dir:
+        prefix = article_dir.replace('\\', '/') + '/'
+    else:
+        prefix = ''
+
+    def replace_src(match):
+        pre, src, suf = match.group(1), match.group(2).strip(), match.group(3)
+        if src.startswith(('http://', 'https://', '/')):
+            return match.group(0)
+        rel = (prefix + src).replace('\\', '/').lstrip('/')
+        return f'{pre}/api/asset/{quote(rel, safe="/")}{suf}'
+
+    return re.sub(
+        r'(<img\s+[^>]*?\ssrc=["\'])([^"\']+)(["\'][^>]*?>)',
+        replace_src,
+        html_content,
+        flags=re.IGNORECASE,
+    )
 
 @app.route('/api/article/<path:article_path>')
 def get_article(article_path):
@@ -94,6 +126,7 @@ def get_article(article_path):
                 'nl2br'
             ]
         )
+        html_content = rewrite_article_image_src(html_content, article_path)
         
         return jsonify({
             'title': os.path.splitext(os.path.basename(article_path))[0],
@@ -102,6 +135,16 @@ def get_article(article_path):
         })
     except Exception as e:
         return jsonify({'error': f'读取文章失败: {str(e)}'}), 500
+
+@app.route('/api/asset/<path:asset_path>')
+def get_asset(asset_path):
+    """提供 content 目录下的静态资源（如文章内图片）"""
+    file_path = os.path.join(BLOG_CONTENT_DIR, asset_path)
+    real_path = os.path.realpath(file_path)
+    real_content_dir = os.path.realpath(BLOG_CONTENT_DIR)
+    if not real_path.startswith(real_content_dir) or not os.path.isfile(real_path):
+        return jsonify({'error': '资源不存在'}), 404
+    return send_from_directory(BLOG_CONTENT_DIR, asset_path)
 
 @app.route('/static/<path:filename>')
 def custom_static(filename):

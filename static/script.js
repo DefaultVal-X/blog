@@ -2,11 +2,79 @@
 let blogStructure = null;
 let currentArticle = null;
 
+// 文章路径在 URL 中的前缀
+const ARTICLE_PATH_PREFIX = '/article/';
+
+// 从当前 URL 解析出文章路径（无则返回 null）
+function getArticlePathFromUrl() {
+    const pathname = window.location.pathname;
+    if (!pathname.startsWith(ARTICLE_PATH_PREFIX)) return null;
+    const encoded = pathname.slice(ARTICLE_PATH_PREFIX.length);
+    if (!encoded) return null;
+    try {
+        return decodeURIComponent(encoded);
+    } catch (_) {
+        return null;
+    }
+}
+
+// 显示欢迎页（无文章时的状态）
+function showWelcome() {
+    const articleContainer = document.getElementById('article-container');
+    articleContainer.innerHTML = `
+        <div class="welcome">
+            <h1>欢迎来到我的博客</h1>
+            <p>请从左侧选择文章阅读</p>
+        </div>
+    `;
+    currentArticle = null;
+    clearTOC();
+    document.querySelectorAll('.article-item').forEach(item => item.classList.remove('active'));
+}
+
+// 根据当前 URL 加载对应文章（用于首次进入 /article/xxx 或浏览器前进/后退）
+function loadArticleFromUrl() {
+    const path = getArticlePathFromUrl();
+    if (path) {
+        loadArticle(path).then(() => highlightArticleByPath(path));
+    } else {
+        showWelcome();
+    }
+}
+
+// 打开文件夹图标的 SVG（供 URL 进入时展开标签使用）
+const FOLDER_SVG_OPEN = '<svg aria-hidden="true" focusable="false" class="octicon octicon-file-directory-open-fill" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#7eb8da" stroke-width="2.0" display="inline-block" overflow="visible" style="vertical-align: text-bottom;"><path d="M.513 1.513A1.75 1.75 0 0 1 1.75 1h3.5c.55 0 1.07.26 1.4.7l.9 1.2a.25.25 0 0 0 .2.1H13a1 1 0 0 1 1 1v.5H2.75a.75.75 0 0 0 0 1.5h11.978a1 1 0 0 1 .994 1.117L15 13.25A1.75 1.75 0 0 1 13.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75c0-.464.184-.91.513-1.237Z"></path></svg>';
+
+// 高亮指定路径的文章项，并展开其所在标签
+function highlightArticleByPath(path) {
+    document.querySelectorAll('.article-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.path === path);
+    });
+    const item = Array.from(document.querySelectorAll('.article-item')).find(el => el.dataset.path === path);
+    if (item) {
+        let parent = item.closest('.tag-content');
+        while (parent) {
+            const title = parent.previousElementSibling;
+            if (title && title.classList.contains('tag-title')) {
+                title.classList.add('expanded');
+                const icon = title.querySelector('.folder-icon');
+                if (icon) icon.innerHTML = FOLDER_SVG_OPEN;
+                parent.classList.add('show');
+            }
+            parent = parent.parentElement?.closest('.tag-content');
+        }
+    }
+}
+
 // 页面加载完成后初始化
 document.addEventListener('DOMContentLoaded', function() {
-    loadBlogStructure();
     initTocToggle();
     initScrollSpy();
+    loadBlogStructure();
+    // 浏览器前进/后退时根据 URL 加载对应文章
+    window.addEventListener('popstate', function() {
+        loadArticleFromUrl();
+    });
 });
 
 // 加载博客结构
@@ -15,6 +83,8 @@ async function loadBlogStructure() {
         const response = await fetch('/api/structure');
         blogStructure = await response.json();
         renderTags(blogStructure, document.getElementById('tags-container'));
+        // 若当前 URL 指向某篇文章，则加载并高亮
+        loadArticleFromUrl();
     } catch (error) {
         console.error('加载博客结构失败:', error);
         showError('加载博客结构失败，请刷新页面重试');
@@ -152,6 +222,11 @@ async function loadArticle(path, title) {
         // 滚动到顶部
         window.scrollTo({ top: 0, behavior: 'smooth' });
         
+        // 更新 URL，便于收藏与浏览记录
+        const newUrl = ARTICLE_PATH_PREFIX + encodeURIComponent(path);
+        if (window.location.pathname !== newUrl) {
+            history.pushState({ articlePath: path }, '', newUrl);
+        }
     } catch (error) {
         console.error('加载文章失败:', error);
         showError(`加载文章失败: ${error.message}`);
