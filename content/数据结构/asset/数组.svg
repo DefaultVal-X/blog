@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" aria-label="静态数组内存布局示意图">
+  <rect width="100%" height="100%" fill="black"/>
+    <text x="20" y="30" fill="hsl(42 92% 55%)" font-size="16" font-family="monospace" font-weight="bold">
+        静态数组 var a [5]int
+    </text>
+
+    <text x="20" y="55" fill="hsl(215 15% 55%)" font-size="14" font-family="monospace">
+        ✔ 连续内存 ✘ 不能扩容（编译期大小固定）
+    </text>
+
+    <g transform="translate(20,80)">
+        <g>
+        <rect x="0" y="0" width="100" height="50" rx="0" fill="hsl(166 100% 42% / 0.15)" stroke="hsl(166 100% 42%)" stroke-width="1.5"/>
+        <text x="45" y="32" fill="hsl(166 100% 60%)" font-size="18" font-family="monospace" text-anchor="middle">10</text>
+        <text x="45" y="70" fill="hsl(215 15% 45%)" font-size="14" font-family="monospace" text-anchor="middle">[0]</text>
+        </g>
+
+        <g transform="translate(100,0)">
+        <rect width="100" height="50" rx="0" fill="hsl(166 100% 42% / 0.15)" stroke="hsl(166 100% 42%)" stroke-width="1.5"/>
+        <text x="45" y="32" fill="hsl(166 100% 60%)" font-size="18" font-family="monospace" text-anchor="middle">20</text>
+        <text x="45" y="70" fill="hsl(215 15% 45%)" font-size="14" font-family="monospace" text-anchor="middle">[1]</text>
+        </g>
+
+        <g transform="translate(200,0)">
+        <rect width="100" height="50" rx="0" fill="hsl(166 100% 42% / 0.15)" stroke="hsl(166 100% 42%)" stroke-width="1.5"/>
+        <text x="45" y="32" fill="hsl(166 100% 60%)" font-size="18" font-family="monospace" text-anchor="middle">30</text>
+        <text x="45" y="70" fill="hsl(215 15% 45%)" font-size="14" font-family="monospace" text-anchor="middle">[2]</text>
+        </g>
+
+        <g transform="translate(300,0)">
+        <rect width="100" height="50" rx="0" fill="hsl(166 100% 42% / 0.15)" stroke="hsl(166 100% 42%)" stroke-width="1.5"/>
+        <text x="45" y="32" fill="hsl(166 100% 60%)" font-size="18" font-family="monospace" text-anchor="middle">40</text>
+        <text x="45" y="70" fill="hsl(215 15% 45%)" font-size="14" font-family="monospace" text-anchor="middle">[3]</text>
+        </g>
+
+        <g transform="translate(400,0)">
+        <rect width="100" height="50" rx="0" fill="hsl(166 100% 42% / 0.15)" stroke="hsl(166 100% 42%)" stroke-width="1.5"/>
+        <text x="45" y="32" fill="hsl(166 100% 60%)" font-size="18" font-family="monospace" text-anchor="middle">50</text>
+        <text x="45" y="70" fill="hsl(215 15% 45%)" font-size="14" font-family="monospace" text-anchor="middle">[4]</text>
+        </g>
+    </g>
+
+    <text x="20" y="170" fill="hsl(215 15% 40%)" font-size="14" font-family="monospace">
+        内存地址：0x1000 → 0x1010 → 0x1020 …（严格连续）
+    </text>
+</svg>

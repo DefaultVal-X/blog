@@ -1,0 +1,42 @@
+<div style="width:640px;text-align:center;background:black;padding:10px">
+
+  <!-- SVG 容器 -->
+  <img id="svgPlayer"
+       src="assets/strstr0.svg"
+       width="600"
+       style="background:black;border:1px solid #555"/>
+
+  <!-- 按钮区 -->
+  <div style="margin-top:8px">
+    <button onclick="prev()"> &lt 上一页  </button>
+    <button onclick="next()"> 下一页 &gt </button>
+  </div>
+
+</div>
+
+<script>
+  const svgs = [
+    "assets/strstr0.svg",
+    "assets/strstr1.svg",
+    "assets/strstr2.svg",
+    "assets/strstr3.svg"
+  ];
+
+  let index = 0;
+
+  const player = document.getElementById("svgPlayer");
+
+  function show() {
+    player.src = svgs[index];
+  }
+
+  function prev() {
+    index = (index - 1 + svgs.length) % svgs.length;
+    show();
+  }
+
+  function next() {
+    index = (index + 1) % svgs.length;
+    show();
+  }
+</script>

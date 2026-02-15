@@ -419,3 +419,45 @@ function updateTocOnScroll() {
         updateActiveTocLink(currentHeading.id);
     }
 }
+// ========== SVG 播放器统一控制 ==========
+
+document.addEventListener('click', function (e) {
+
+    // 上一张
+    if (e.target.classList.contains('svg-prev')) {
+        const player = e.target.closest('.svg-player');
+        switchSvg(player, -1);
+    }
+
+    // 下一张
+    if (e.target.classList.contains('svg-next')) {
+        const player = e.target.closest('.svg-player');
+        switchSvg(player, 1);
+    }
+
+});
+
+
+function switchSvg(player, step) {
+
+    if (!player) return;
+
+    const list = player.dataset.list
+        .split(',')
+        .map(s => s.trim());   // ⭐ 关键
+
+    let index = Number(player.dataset.index || 0);
+
+    index += step;
+
+    if (index < 0) index = list.length - 1;
+    if (index >= list.length) index = 0;
+
+    player.dataset.index = index;
+
+    const img = player.querySelector('.svg-viewer');
+
+    if (img) {
+        img.src = list[index];
+    }
+}

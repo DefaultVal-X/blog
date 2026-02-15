@@ -5,6 +5,9 @@ import markdown
 from pathlib import Path
 from urllib.parse import quote
 import json
+import mimetypes
+
+mimetypes.add_type('image/svg+xml', '.svg')
 
 app = Flask(__name__)
 
@@ -75,19 +78,35 @@ def get_structure():
     return jsonify(structure)
 
 def rewrite_article_image_src(html_content, article_path):
-    """将文章 HTML 中的相对图片路径改写为 /api/asset/ 绝对路径"""
+    """
+    自动把文章中的相对路径图片 / svg / html
+    重写为 /api/asset/ 绝对路径
+    """
+
     article_dir = os.path.dirname(article_path)
+
     if article_dir:
         prefix = article_dir.replace('\\', '/') + '/'
     else:
         prefix = ''
 
     def replace_src(match):
-        pre, src, suf = match.group(1), match.group(2).strip(), match.group(3)
+
+        pre = match.group(1)
+        src = match.group(2).strip()
+        suf = match.group(3)
+
+        # 已经是绝对路径 / 网络路径 → 不处理
         if src.startswith(('http://', 'https://', '/')):
             return match.group(0)
+
+        # 拼真实路径
         rel = (prefix + src).replace('\\', '/').lstrip('/')
-        return f'{pre}/api/asset/{quote(rel, safe="/")}{suf}'
+
+        # 统一走 api/asset
+        new_src = '/api/asset/' + quote(rel, safe="/")
+
+        return f'{pre}{new_src}{suf}'
 
     return re.sub(
         r'(<img\s+[^>]*?\ssrc=["\'])([^"\']+)(["\'][^>]*?>)',
