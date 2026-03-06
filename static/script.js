@@ -295,6 +295,11 @@ function initTocToggle() {
         toggleBtn.addEventListener('click', function() {
             const isCollapsed = tocSidebar.classList.toggle('collapsed');
             articleContainer.classList.toggle('toc-collapsed', isCollapsed);
+            // also adjust main-content margins so the content stays centered
+            const mainContent = document.querySelector('.main-content');
+            if (mainContent) {
+                mainContent.classList.toggle('toc-collapsed', isCollapsed);
+            }
             toggleBtn.setAttribute('aria-label', isCollapsed ? '展开目录' : '收起目录');
         });
     }

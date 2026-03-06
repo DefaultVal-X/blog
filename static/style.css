@@ -18,7 +18,8 @@ body {
 
 /* 侧边栏样式 */
 .sidebar {
-    width: 280px;
+    /* 侧边栏占屏幕宽度的15%，绝对定位固定在左侧 */
+    width: 15%;
     background-color: #ffffff;
     color: #333;
     padding: 0;
@@ -33,8 +34,9 @@ body {
     transition: width 0.3s ease;
 }
 
+/* 收起时宽度保持最小可见比例，可以根据需要调整 */
 .sidebar.collapsed {
-    width: 72px;
+    width: 5%;
 }
 
 .tags-nav {
@@ -323,30 +325,36 @@ body {
     white-space: nowrap;
 }
 
-/* 主内容区 */
+/* 主内容区：左右留出侧边栏宽度，内部文章容器负责具体宽度 */
 .main-content {
-    margin-left: 280px;
+    margin: 0 15%;               /* 左右边栏各占15% */
     flex: 1;
     padding: 40px;
     background-color: #fff;
     min-height: 100vh;
     position: relative;
-    transition: margin-left 0.3s ease;
+    transition: margin 0.3s ease;
 }
 
+/* 边栏收起时，主内容的左右外边距需要匹配收起后的宽度 */
 .sidebar.collapsed + .main-content {
-    margin-left: 72px;
+    margin-left: 5%;
 }
+
+/* 对于右侧目录边栏收起/展开时，内容内的容器也要调整 */
 
 #article-container {
-    /* max-width: 1200px; */
+    /* 主体文章容器在左右边栏之外居中，设置最大宽度限制 */
+    width: 60%;
+    /* max-width: 40%; */
     margin: 0 auto;
-    padding-right: 280px;
+    /* padding-right: 15%;            右侧边栏占15% */
     transition: padding-right 0.3s ease;
 }
 
+/* 收起目录时只留出最小边距 */
 #article-container.toc-collapsed {
-    padding-right: 60px;
+    padding-right: 0%;
 }
 
 /* 文章目录侧边栏 */
@@ -354,7 +362,7 @@ body {
     position: fixed;
     right: 0;
     top: 0;
-    width: 260px;
+    width: 15%;               /* 占屏幕宽度15% */
     height: 100vh;
     background-color: #fafafa;
     border-left: 1px solid #e5e7eb;
@@ -367,7 +375,7 @@ body {
 }
 
 .toc-sidebar.collapsed {
-    width: 56px;
+    width: 5%;                /* 收起后的最小宽度 */
 }
 
 /* 收起时只保留图标按钮：隐藏目录文字与内容区，不出现滑块 */
