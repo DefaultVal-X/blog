@@ -1,0 +1,36 @@
+<svg width="1100" height="320" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" fill="black"/>
+
+<text x="420" y="40" font-size="28" fill="white" font-weight="bold">
+反转  C
+</text>
+
+<!-- A -->
+<rect x="580" y="150" width="100" height="60" fill="#333" stroke="red" stroke-width="3"/>
+<text x="620" y="188" font-size="26" fill="red">A</text>
+
+<!-- B -->
+<rect x="380" y="150" width="100" height="60" fill="#333" stroke="red" stroke-width="3"/>
+<text x="420" y="188" font-size="26" fill="red">B</text>
+
+<!-- C -->
+<rect x="180" y="150" width="100" height="60" fill="#333" stroke="#00ffff" stroke-width="3"/>
+<text x="220" y="188" font-size="26" fill="#00ffff">C</text>
+
+<!-- C -> B -->
+<line x1="280" y1="180" x2="370" y2="180" stroke="#00ffff" stroke-width="3"/>
+<polygon points="380,180 365,170 365,190" fill="#00ffff"/>
+
+<!-- B -> A -->
+<line x1="480" y1="180" x2="570" y2="180" stroke="#00ffff" stroke-width="3"/>
+<polygon points="580,180 565,170 565,190" fill="#00ffff"/>
+
+<!-- D -->
+<rect x="850" y="150" width="100" height="60" fill="#222" stroke="white" stroke-width="2"/>
+<text x="890" y="188" font-size="26" fill="white">D</text>
+
+<!-- 指针标签 -->
+<text x="180" y="120" font-size="22" fill="red">prev</text>
+<text x="850" y="120" font-size="22" fill="#00ffff">curr</text>
+
+</svg>

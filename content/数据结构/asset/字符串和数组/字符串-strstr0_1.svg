@@ -1,0 +1,43 @@
+<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .box { width: 50px; height: 50px; rx: 8; stroke-width: 2; }
+      .text { font-family: monospace; font-size: 24px; font-weight: bold; text-anchor: middle; dominant-baseline: middle; }
+      .label { font-family: sans-serif; font-size: 14px; fill: #888; }
+      .match { fill: #5a4a2a; stroke: #d4a853; }
+      .mismatch { fill: #4a1a1a; stroke: #ff4444; }
+      .pending { fill: #2a2a3a; stroke: #555; }
+      .arrow { fill: none; stroke: #ff4444; stroke-width: 2; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ff4444"/>
+    </marker>
+  </defs>
+  
+  <!-- 黑色背景 -->
+  <rect width="100%" height="100%" fill="black"/>
+  
+  <!-- 主串 haystack -->
+  <text x="20" y="30" class="label">主串 haystack</text>
+  <g transform="translate(20, 50)">
+    <rect x="0" y="0" class="box match"/><text x="25" y="30" class="text" fill="#d4a853">A</text>
+    <rect x="55" y="0" class="box match"/><text x="80" y="30" class="text" fill="#d4a853">B</text>
+    <rect x="110" y="0" class="box match"/><text x="135" y="30" class="text" fill="#d4a853">C</text>
+    <rect x="165" y="0" class="box match"/><text x="190" y="30" class="text" fill="#d4a853">A</text>
+    <rect x="220" y="0" class="box match"/><text x="245" y="30" class="text" fill="#d4a853">B</text>
+    <rect x="275" y="0" class="box mismatch"/><text x="300" y="30" class="text" fill="#ff4444">C</text>
+    <rect x="330" y="0" class="box pending"/><text x="355" y="30" class="text" fill="#888">A</text>
+    <rect x="385" y="0" class="box pending"/><text x="410" y="30" class="text" fill="#888">B</text>
+    <rect x="440" y="0" class="box pending"/><text x="465" y="30" class="text" fill="#888">D</text>
+  </g>
+  
+  <!-- 主指针回退箭头 -->
+  <!-- 从 C 指向 B 的弧线 -->
+  <path d="M 300 110 Q 180 180 90 110" class="arrow"/>
+  
+  <!-- 从 C 向上指的箭头 -->
+  <line x1="320" y1="4" x2="320" y2="46" class="arrow"/>
+  
+  <!-- 说明文字 -->
+  <text x="220" y="200" font-family="sans-serif" font-size="20" fill="#ff4444" text-anchor="middle">主指针回退</text>
+</svg>

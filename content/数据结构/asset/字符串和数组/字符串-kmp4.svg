@@ -1,0 +1,47 @@
+<!-- 图3: 再次匹配失败，继续利用前缀函数 -->
+<svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .box { width: 50px; height: 50px; rx: 8; stroke-width: 2; }
+      .text { font-family: monospace; font-size: 22px; font-weight: bold; text-anchor: middle; dominant-baseline: middle; }
+      .label { font-family: sans-serif; font-size: 14px; fill: #888; }
+      .match { fill: #5a4a2a; stroke: #d4a853; }
+      .current { fill: #3a2a1a; stroke: #ffaa44; }
+      .mismatch { fill: #4a1a1a; stroke: #ff4444; }
+      .pending { fill: #2a2a3a; stroke: #555; }
+      .arrow { fill: none; stroke: #4ade80; stroke-width: 2.5; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4ade80"/>
+    </marker>
+  </defs>
+  
+  <rect width="100%" height="100%" fill="#0d1117"/>
+  
+  <!-- 主串 haystack -->
+  <text x="30" y="35" class="label">主串 haystack: AAAAAAB</text>
+  <g transform="translate(30, 55)">
+    <rect x="0" y="0" class="box match"/><text x="25" y="30" class="text" fill="#555">A</text>
+    <rect x="55" y="0" class="box match"/><text x="80" y="30" class="text" fill="#555">A</text>
+    <rect x="110" y="0" class="box match"/><text x="135" y="30" class="text" fill="#555">A</text>
+    <rect x="165" y="0" class="box match"/><text x="190" y="30" class="text" fill="#d4a853">A</text>
+    <rect x="220" y="0" class="box current"/><text x="245" y="30" class="text" fill="#ffaa44">A</text>
+    <rect x="275" y="0" class="box pending"/><text x="300" y="30" class="text" fill="#888">A</text>
+    <rect x="330" y="0" class="box pending"/><text x="355" y="30" class="text" fill="#888">B</text>
+  </g>
+  
+  <!-- 模式串 needle -->
+  <text x="30" y="140" class="label">模式串 needle: AAAB</text>
+  <g transform="translate(85, 160)">
+    <rect x="0" y="0" class="box match"/><text x="25" y="30" class="text" fill="#555">A</text>
+    <rect x="55" y="0" class="box match"/><text x="80" y="30" class="text" fill="#555">A</text>
+    <rect x="110" y="0" class="box match"/><text x="135" y="30" class="text" fill="#d4a853">A</text>
+    <rect x="165" y="0" class="box mismatch"/><text x="190" y="30" class="text" fill="#ff4444">B</text>
+  </g>
+  
+  <!-- 说明 -->
+  <rect x="30" y="250" width="600" height="70" rx="10" fill="#1a1a2e" stroke="#ff4444" stroke-width="1"/>
+  <text x="330" y="275" class="text" fill="#ccc" font-size="14" font-weight="normal">步骤3: 匹配 haystack[3]='A' 和 needle[2]='A' 成功，</text>
+  <text x="240" y="300" class="text" fill="#ccc" font-size="14" font-weight="normal">但 haystack[4]='A' ≠ needle[3]='B'</text>
+  <text x="305" y="360" class="text" fill="#4ade80" font-size="12" font-weight="normal">再次失败，π[2]=2，继续回退到j=2，主指针i=4保持不变</text>
+</svg>

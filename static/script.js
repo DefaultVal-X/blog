@@ -239,6 +239,11 @@ async function loadArticle(path, title) {
                 </div>
             </article>
         `;
+
+        // 重新渲染公式
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
         
         currentArticle = data;
         

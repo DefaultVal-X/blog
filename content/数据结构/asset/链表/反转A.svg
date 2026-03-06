@@ -1,0 +1,34 @@
+<svg width="1000" height="300" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" fill="black"/>
+
+<text x="380" y="40" font-size="28" fill="white" font-weight="bold">
+反转A
+</text>
+
+<!-- A -->
+<rect x="250" y="130" width="100" height="60" fill="#333" stroke="#00ffff" stroke-width="3"/>
+<text x="290" y="168" font-size="26" fill="#00ffff">A</text>
+
+<!-- B -->
+<rect x="450" y="130" width="100" height="60" fill="#222" stroke="white" stroke-width="2"/>
+<text x="490" y="168" font-size="26" fill="white">B</text>
+
+<!-- C -->
+<rect x="620" y="130" width="100" height="60" fill="#222" stroke="white" stroke-width="2"/>
+<text x="660" y="168" font-size="26" fill="white">C</text>
+
+<!-- D -->
+<rect x="790" y="130" width="100" height="60" fill="#222" stroke="white" stroke-width="2"/>
+<text x="830" y="168" font-size="26" fill="white">D</text>
+
+<!-- B->C -->
+<line x1="550" y1="160" x2="620" y2="160" stroke="white" stroke-width="3"/>
+<polygon points="620,160 605,150 605,170" fill="white"/>
+
+<!-- C->D -->
+<line x1="720" y1="160" x2="790" y2="160" stroke="white" stroke-width="3"/>
+<polygon points="790,160 775,150 775,170" fill="white"/>
+
+<text x="250" y="110" font-size="20" fill="red">prev</text>
+<text x="450" y="110" font-size="20" fill="#00ffff">curr</text>
+</svg>

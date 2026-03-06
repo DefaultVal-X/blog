@@ -1,0 +1,26 @@
+<svg width="600" height="150" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Head -->
+  <text x="90" y="40" font-size="18">head</text>
+  <line x1="110" y1="45" x2="150" y2="80" stroke="black" stroke-width="2"/>
+
+  <!-- Node A -->
+  <rect x="150" y="80" width="80" height="40" fill="white" stroke="black" stroke-width="2"/>
+  <text x="185" y="105" font-size="18">A</text>
+
+  <!-- Node B -->
+  <rect x="300" y="80" width="80" height="40" fill="white" stroke="black" stroke-width="2"/>
+  <text x="335" y="105" font-size="18">B</text>
+
+  <!-- NULL -->
+  <rect x="450" y="80" width="80" height="40" fill="white" stroke="black" stroke-width="2"/>
+  <text x="470" y="105" font-size="16">NULL</text>
+
+  <!-- Arrows -->
+  <line x1="230" y1="100" x2="300" y2="100" stroke="black" stroke-width="2"/>
+  <polygon points="300,100 290,95 290,105" fill="black"/>
+
+  <line x1="380" y1="100" x2="450" y2="100" stroke="black" stroke-width="2"/>
+  <polygon points="450,100 440,95 440,105" fill="black"/>
+
+</svg>

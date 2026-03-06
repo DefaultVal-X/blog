@@ -1,0 +1,28 @@
+<svg width="1000" height="350" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="black"/>
+
+  <text x="300" y="50" font-size="28" fill="white" font-weight="bold">
+    创建新节点 D
+  </text>
+
+  <!-- A -->
+  <rect x="300" y="140" width="120" height="70" fill="#222" stroke="white" stroke-width="2"/>
+  <text x="355" y="185" font-size="28" fill="white">A</text>
+
+  <!-- C -->
+  <rect x="650" y="140" width="120" height="70" fill="#222" stroke="white" stroke-width="2"/>
+  <text x="705" y="185" font-size="28" fill="white">C</text>
+
+  <!-- 原连接 -->
+  <line x1="420" y1="175" x2="650" y2="175" stroke="white" stroke-width="4"/>
+  <polygon points="650,175 635,165 635,185" fill="white"/>
+
+  <!-- 新节点 D -->
+  <rect x="470" y="260" width="120" height="70" fill="#333" stroke="#00ffff" stroke-width="3"/>
+  <text x="525" y="305" font-size="28" fill="#00ffff">D</text>
+
+  <text x="430" y="230" font-size="20" fill="#00ffff">
+    newNode := &amp;Node{Val: D}
+  </text>
+
+</svg>

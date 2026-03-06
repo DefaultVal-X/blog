@@ -1,0 +1,41 @@
+<!-- 图4: 快速滑动，最终匹配成功 -->
+<svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .box { width: 50px; height: 50px; rx: 8; stroke-width: 2; }
+      .text { font-family: monospace; font-size: 22px; font-weight: bold; text-anchor: middle; dominant-baseline: middle; }
+      .label { font-family: sans-serif; font-size: 14px; fill: #888; }
+      .dimmed { fill: #1a1a2e; stroke: #333; }
+      .success { fill: #0f3a2a; stroke: #4ade80; }
+    </style>
+  </defs>
+  
+  <rect width="100%" height="100%" fill="#0d1117"/>
+  
+  <!-- 主串 haystack -->
+  <text x="30" y="35" class="label">主串 haystack: AAAAAAB</text>
+  <g transform="translate(30, 55)">
+    <rect x="0" y="0" class="box dimmed"/><text x="25" y="30" class="text" fill="#555">A</text>
+    <rect x="55" y="0" class="box dimmed"/><text x="80" y="30" class="text" fill="#555">A</text>
+    <rect x="110" y="0" class="box dimmed"/><text x="135" y="30" class="text" fill="#555">A</text>
+    <rect x="165" y="0" class="box dimmed"/><text x="190" y="30" class="text" fill="#555">A</text>
+    <rect x="220" y="0" class="box success"/><text x="245" y="30" class="text" fill="#4ade80">A</text>
+    <rect x="275" y="0" class="box success"/><text x="300" y="30" class="text" fill="#4ade80">A</text>
+    <rect x="330" y="0" class="box success"/><text x="355" y="30" class="text" fill="#4ade80">A</text>
+    <rect x="385" y="0" class="box success"/><text x="410" y="30" class="text" fill="#4ade80">B</text>
+  </g>
+  
+  <!-- 模式串 needle -->
+  <text x="30" y="140" class="label">模式串 needle: AAAB</text>
+  <g transform="translate(250, 160)">
+    <rect x="0" y="0" class="box success"/><text x="25" y="30" class="text" fill="#4ade80">A</text>
+    <rect x="55" y="0" class="box success"/><text x="80" y="30" class="text" fill="#4ade80">A</text>
+    <rect x="110" y="0" class="box success"/><text x="135" y="30" class="text" fill="#4ade80">A</text>
+    <rect x="165" y="0" class="box success"/><text x="190" y="30" class="text" fill="#4ade80">B</text>
+  </g>
+  
+  <!-- 说明 -->
+  <rect x="30" y="250" width="550" height="50" rx="10" fill="#0f3a2a" stroke="#4ade80" stroke-width="2"/>
+  <text x="305" y="275" class="text" fill="#4ade80" font-size="14" font-weight="normal">步骤4: 最终匹配成功！在位置4找到 AAAB</text>
+  <text x="340" y="340" class="text" fill="#ccc" font-size="12" font-weight="normal">优势：主指针i从不回退，时间复杂度O(n+m)，而非暴力的O(n×m)</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg width="1200" height="420" xmlns="http://www.w3.org/2000/svg">
+
+<rect width="100%" height="100%" fill="black"/>
+
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+<path d="M0,0 L0,6 L9,3 z" fill="white"/>
+</marker>
+</defs>
+
+<text x="600" y="40" fill="white" font-size="28" text-anchor="middle">
+Final Step: 合并完成
+</text>
+
+<text x="600" y="75" fill="#bbbbbb" font-size="18" text-anchor="middle">
+L1 和 L2 均为空，新链表构建完成
+</text>
+
+<!-- L1 空 -->
+<text x="100" y="130" fill="white" font-size="20">L1</text>
+<text x="180" y="130" fill="#888888" font-size="20">∅</text>
+
+<!-- L2 空 -->
+<text x="100" y="220" fill="white" font-size="20">L2</text>
+<text x="180" y="220" fill="#888888" font-size="20">∅</text>
+
+<!-- New List -->
+<text x="100" y="310" fill="white" font-size="20">New</text>
+
+<!-- Dummy -->
+<rect x="180" y="270" width="100" height="60" fill="#9b59b6"/>
+<text x="230" y="308" fill="white" font-size="18" text-anchor="middle">Dummy</text>
+
+<!-- 1 -->
+<rect x="320" y="270" width="70" height="60" fill="#e67e22"/>
+<text x="355" y="308" fill="white" font-size="20" text-anchor="middle">1</text>
+
+<!-- 2 -->
+<rect x="430" y="270" width="70" height="60" fill="#e67e22"/>
+<text x="465" y="308" fill="white" font-size="20" text-anchor="middle">2</text>
+
+<!-- 3 -->
+<rect x="540" y="270" width="70" height="60" fill="#e67e22"/>
+<text x="575" y="308" fill="white" font-size="20" text-anchor="middle">3</text>
+
+<!-- 4 -->
+<rect x="650" y="270" width="70" height="60" fill="#e67e22"/>
+<text x="685" y="308" fill="white" font-size="20" text-anchor="middle">4</text>
+
+<!-- 5 -->
+<rect x="760" y="270" width="70" height="60" fill="#e67e22"/>
+<text x="795" y="308" fill="white" font-size="20" text-anchor="middle">5</text>
+
+<!-- 6 -->
+<rect x="870" y="270" width="70" height="60" fill="#e67e22"/>
+<text x="905" y="308" fill="white" font-size="20" text-anchor="middle">6</text>
+
+<!-- arrows -->
+<line x1="280" y1="300" x2="320" y2="300" stroke="white" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="390" y1="300" x2="430" y2="300" stroke="white" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="500" y1="300" x2="540" y2="300" stroke="white" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="610" y1="300" x2="650" y2="300" stroke="white" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="720" y1="300" x2="760" y2="300" stroke="white" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="830" y1="300" x2="870" y2="300" stroke="white" stroke-width="2" marker-end="url(#arrow)"/>
+
+</svg>

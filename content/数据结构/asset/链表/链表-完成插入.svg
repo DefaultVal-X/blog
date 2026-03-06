@@ -1,0 +1,28 @@
+<svg width="1000" height="350" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="black"/>
+
+  <text x="260" y="50" font-size="28" fill="white" font-weight="bold">
+    第二步：A.next = D （插入完成）
+  </text>
+
+  <!-- A -->
+  <rect x="250" y="140" width="120" height="70" fill="#222" stroke="white" stroke-width="2"/>
+  <text x="305" y="185" font-size="28" fill="white">A</text>
+
+  <!-- D -->
+  <rect x="500" y="140" width="120" height="70" fill="#222" stroke="#00ffff" stroke-width="3"/>
+  <text x="555" y="185" font-size="28" fill="#00ffff">D</text>
+
+  <!-- C -->
+  <rect x="750" y="140" width="120" height="70" fill="#222" stroke="white" stroke-width="2"/>
+  <text x="805" y="185" font-size="28" fill="white">C</text>
+
+  <!-- A->D -->
+  <line x1="370" y1="175" x2="500" y2="175" stroke="white" stroke-width="4"/>
+  <polygon points="500,175 485,165 485,185" fill="white"/>
+
+  <!-- D->C -->
+  <line x1="620" y1="175" x2="750" y2="175" stroke="white" stroke-width="4"/>
+  <polygon points="750,175 735,165 735,185" fill="white"/>
+
+</svg>
